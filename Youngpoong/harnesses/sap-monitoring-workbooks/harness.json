@@ -1,0 +1,414 @@
+{
+  "schemaVersion": 1,
+  "kind": "openclaw.harness.v1",
+  "name": "sap-monitoring-workbooks",
+  "title": "SAP Monitoring Workbooks Offline Harness",
+  "description": "Build, inspect, validate, and render SAP monitoring workbooks with CTS evidence-bundle parity, caption-free horizontal canonical layout, max-three, and landscape one-page enforcement.",
+  "entrypoint": "./bin/sap-monitoring-workbooks.js",
+  "commands": {
+    "verify": {
+      "description": "Verify offline workbook and rendering backend readiness.",
+      "baseArgv": [
+        "verify"
+      ],
+      "safetyClasses": [
+        "readOnly"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {}
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "ok",
+          "command"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "command": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "argMap": []
+    },
+    "inspect-template": {
+      "description": "Inspect an XLSX package without changing it.",
+      "baseArgv": [
+        "inspect-template"
+      ],
+      "safetyClasses": [
+        "readOnly"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "input"
+        ],
+        "properties": {
+          "input": {
+            "type": "string"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "ok",
+          "command"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "command": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "argMap": [
+        {
+          "arg": "input",
+          "type": "option",
+          "flag": "--input",
+          "valueType": "path",
+          "optional": false,
+          "pathRole": "input"
+        }
+      ]
+    },
+    "validate-evidence-image": {
+      "description": "Validate that an evidence image is an un-cropped Windows full-desktop capture with bottom taskbar clock metadata.",
+      "baseArgv": [
+        "validate-evidence-image"
+      ],
+      "safetyClasses": [
+        "readOnly"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "input",
+          "metadata"
+        ],
+        "properties": {
+          "input": {
+            "type": "string"
+          },
+          "metadata": {
+            "type": "string"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "ok",
+          "command"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "command": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "argMap": [
+        {
+          "arg": "input",
+          "type": "option",
+          "flag": "--input",
+          "valueType": "path",
+          "optional": false,
+          "pathRole": "input"
+        },
+        {
+          "arg": "metadata",
+          "type": "option",
+          "flag": "--metadata",
+          "valueType": "path",
+          "optional": false,
+          "pathRole": "input"
+        }
+      ]
+    },
+    "build-workbook": {
+      "description": "Build a new run-scoped XLSX with CTS STMS placement plus optional strict YGW bundle parity and horizontal one-page detail layout.",
+      "baseArgv": [
+        "build-workbook"
+      ],
+      "safetyClasses": [
+        "writeSafe"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sourceBundle",
+          "mapping",
+          "output"
+        ],
+        "properties": {
+          "sourceBundle": {
+            "type": "string"
+          },
+          "mapping": {
+            "type": "string"
+          },
+          "output": {
+            "type": "string"
+          },
+          "overwrite": {
+            "type": "boolean"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "ok",
+          "command"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "command": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "argMap": [
+        {
+          "arg": "sourceBundle",
+          "type": "option",
+          "flag": "--source-bundle",
+          "valueType": "path",
+          "optional": false,
+          "pathRole": "input"
+        },
+        {
+          "arg": "mapping",
+          "type": "option",
+          "flag": "--mapping",
+          "valueType": "path",
+          "optional": false,
+          "pathRole": "input"
+        },
+        {
+          "arg": "output",
+          "type": "option",
+          "flag": "--output",
+          "valueType": "path",
+          "optional": false,
+          "pathRole": "output"
+        },
+        {
+          "arg": "overwrite",
+          "type": "booleanFlag",
+          "flag": "--overwrite",
+          "valueType": "boolean",
+          "optional": true
+        }
+      ]
+    },
+    "validate-workbook": {
+      "description": "Validate XLSX integrity, evidence reconciliation, and optional CTS single-sheet image placement.",
+      "baseArgv": [
+        "validate-workbook"
+      ],
+      "safetyClasses": [
+        "readOnly"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "input"
+        ],
+        "properties": {
+          "input": {
+            "type": "string"
+          },
+          "expected": {
+            "type": "string"
+          },
+          "workbookId": {
+            "type": "string"
+          },
+          "associationManifest": {
+            "type": "string"
+          },
+          "allowFormulas": {
+            "type": "boolean"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "ok",
+          "command"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "command": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "argMap": [
+        {
+          "arg": "input",
+          "type": "option",
+          "flag": "--input",
+          "valueType": "path",
+          "optional": false,
+          "pathRole": "input"
+        },
+        {
+          "arg": "expected",
+          "type": "option",
+          "flag": "--expected",
+          "valueType": "path",
+          "optional": true,
+          "pathRole": "input"
+        },
+        {
+          "arg": "workbookId",
+          "type": "option",
+          "flag": "--workbook-id",
+          "valueType": "string",
+          "optional": true
+        },
+        {
+          "arg": "associationManifest",
+          "type": "option",
+          "flag": "--association-manifest",
+          "valueType": "path",
+          "optional": true,
+          "pathRole": "input"
+        },
+        {
+          "arg": "allowFormulas",
+          "type": "booleanFlag",
+          "flag": "--allow-formulas",
+          "valueType": "boolean",
+          "optional": true
+        }
+      ]
+    },
+    "render-workbook": {
+      "description": "Render an XLSX to verified PDF with real headless LibreOffice.",
+      "baseArgv": [
+        "render-workbook"
+      ],
+      "safetyClasses": [
+        "writeSafe"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "input",
+          "output"
+        ],
+        "properties": {
+          "input": {
+            "type": "string"
+          },
+          "output": {
+            "type": "string"
+          },
+          "overwrite": {
+            "type": "boolean"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "ok",
+          "command"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "command": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "argMap": [
+        {
+          "arg": "input",
+          "type": "option",
+          "flag": "--input",
+          "valueType": "path",
+          "optional": false,
+          "pathRole": "input"
+        },
+        {
+          "arg": "output",
+          "type": "option",
+          "flag": "--output",
+          "valueType": "path",
+          "optional": false,
+          "pathRole": "output"
+        },
+        {
+          "arg": "overwrite",
+          "type": "booleanFlag",
+          "flag": "--overwrite",
+          "valueType": "boolean",
+          "optional": true
+        }
+      ]
+    }
+  },
+  "execution": {
+    "cwd": "${workspace}",
+    "timeoutMs": 120000,
+    "requiresJson": true,
+    "allowedOutputRoots": [
+      "${workspace}/sap-monitoring-workbooks-output",
+      "${workspace}/harnesses/sap-monitoring-workbooks/tests/artifacts"
+    ]
+  }
+}

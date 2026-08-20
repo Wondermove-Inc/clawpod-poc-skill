@@ -1,0 +1,24 @@
+{
+  "exportedAt": "2026-08-20T14:34:00+09:00",
+  "skills": [
+    "sap-gui-login-sot",
+    "sap-monitoring-workbook-operator",
+    "windows-interactive-gui-sot",
+    "windows-tailscale-openclaw-node-control",
+    "desktop"
+  ],
+  "harnesses": [
+    {
+      "name": "sap-yp-login",
+      "status": "trusted/run-eligible at export"
+    },
+    {
+      "name": "sap-monitoring-workbooks",
+      "status": "stale/not run-eligible at export"
+    },
+    {
+      "name": "desktop",
+      "status": "trusted/run-eligible at export"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"type":"object","required":["version","physicalSheetCount","routing"],"properties":{"version":{"type":"integer"},"physicalSheetCount":{"type":"integer"},"routing":{"type":"array"}},"additionalProperties":false}

@@ -1,0 +1,1 @@
+{"type":"object","required":["version","workbookId","expectedSheets","status"],"properties":{"version":{"type":"integer"},"workbookId":{"type":"string"},"expectedSheets":{"type":"integer"},"status":{"type":"string"},"bindings":{"type":"object"},"rules":{"type":"array"},"openDecision":{"type":"string"}},"additionalProperties":false}

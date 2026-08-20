@@ -1,0 +1,63 @@
+version: 2
+physicalSheetCount: 93
+routing:
+  - workbookId: user-access
+    expectedSheetCount: 18
+    layout: user-access
+    selectors:
+      - {sheet: 개요, type: summary}
+      - {sheet: '1.01', type: derived, procedure: suim-s-bce-68001400}
+      - {sheet: '1.02', type: source-query, procedure: suim-s-bce-68001400}
+      - {sheet: '2.01', type: derived, procedure: se16-zcommont0090-log}
+      - {sheet: '2.02', type: source-query, procedure: se16-zcommont0090-log}
+      - {regex: '^2\.03[1-6]$', type: reference-or-na, procedure: se16-zcommont0090-log}
+      - {sheet: '3.01', type: derived, procedure: su01-change-documents}
+      - {sheet: '3.02', type: source-query, procedure: su01-change-documents}
+      - {regex: '^3\.03[1-4]$', type: reference-or-na, procedure: su01-change-documents}
+      - {sheet: '참조(3)', type: reference-or-na}
+  - workbookId: debug-monitoring
+    expectedSheetCount: 33
+    layout: debug-monitoring
+    selectors:
+      - {sheet: Summary, type: summary}
+      - {sheet: SAP ID, type: derived}
+      - {regex: '^(0[1-9]|[12][0-9]|3[01])일$', type: source-query, procedure: sm21-a1-9, binding: dayFromTitle}
+  - workbookId: se16n-cd-key
+    expectedSheetCount: 5
+    layout: se16n-cd-key
+    selectors:
+      - {sheet: 종합, type: summary}
+      - {sheet: 화면캡쳐, type: derived, procedure: se16-se16n-cd-key}
+      - {sheet: 리스트, type: source-query, procedure: se16-se16n-cd-key}
+      - {sheet: SAP ID, type: derived}
+      - {sheet: 참고1, type: reference-or-na}
+  - workbookId: cts
+    expectedSheetCount: 15
+    layout: cts
+    evidencePolicy: {designatedSheet: 증빙, requiredImageCount: 1, allowImagesOnOtherSheets: false}
+    selectors:
+      - {sheet: CTS 리스트, type: summary, procedure: cts-stms-import-history, imagesAllowed: false}
+      - {sheet: 증빙, type: source-query, procedure: cts-stms-import-history, imagesRequired: 1}
+      - {regex: '^YPD[Kk][0-9]+$', type: derived, procedure: cts-stms-import-history, binding: requestIdFromTitle, imagesAllowed: false}
+  - workbookId: usage-log
+    expectedSheetCount: 4
+    layout: usage-log
+    selectors:
+      - {sheet: 종합, type: summary}
+      - {sheet: 완전성, type: source-query, procedure: sa38-zcommon-logon-log}
+      - {sheet: 모집단, type: source-query, procedure: sa38-zcommon-logon-log}
+      - {regex: '^부적합 접근 .*$', type: derived, procedure: sa38-zcommon-logon-log}
+  - workbookId: batch-job
+    expectedSheetCount: 4
+    layout: batch-job
+    selectors:
+      - {sheet: 배치작업 이력_완전성, type: source-query, procedure: sm37}
+      - {sheet: 배치작업이력, type: derived, procedure: sm37}
+      - {sheet: 배치별주기, type: derived, procedure: sm37, status: decision-required}
+      - {sheet: 참고, type: reference-or-na}
+  - workbookId: superuser
+    expectedSheetCount: 14
+    layout: superuser
+    selectors:
+      - {sheet: 종합, type: summary}
+      - {regex: '^<.*>$', type: source-query, procedure: sa38-rsusr002, binding: sectionFromTitle}

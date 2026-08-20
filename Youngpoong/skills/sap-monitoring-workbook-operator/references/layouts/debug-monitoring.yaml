@@ -1,0 +1,5 @@
+version: 1
+workbookId: debug-monitoring
+expectedSheets: 33
+bindings: {dailySheets: dayFromTitle}
+status: spec-required

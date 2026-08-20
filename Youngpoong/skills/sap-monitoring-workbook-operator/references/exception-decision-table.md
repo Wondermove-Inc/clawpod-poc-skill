@@ -1,0 +1,3 @@
+# Exception decision table
+
+Stop and request a user decision for missing environment, system/client mismatch, filter/template conflict, login requirement, alternate transaction, policy/allowlist change, restart, export/clipboard fallback, unknown popup, incomplete evidence, Excel repair warning, schedule recovery change, upload, retention, redaction, or deletion. Report state, evidence, impact, options, recommendation, and exact approval scope.

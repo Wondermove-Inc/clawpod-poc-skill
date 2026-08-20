@@ -1,0 +1,5 @@
+version: 1
+workbookId: superuser
+expectedSheets: 14
+bindings: {sectionSheets: sectionFromTitle}
+status: spec-required

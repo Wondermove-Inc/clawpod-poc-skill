@@ -1,0 +1,1 @@
+{"workbookId":"fixture-monitoring","properties":{"title":"Sanitized Monitoring Fixture"},"sheets":[{"stableSheetId":"summary","title":"Summary","headers":["Control","Result","Count"],"columnWidths":[18,18,12]},{"stableSheetId":"details","title":"Details","headers":["User","Action","ObservedAt"],"columnWidths":[20,15,28]}]}

@@ -1,0 +1,11 @@
+version: 2
+workbookId: cts
+expectedSheets: 15
+bindings:
+  detailSheets: requestIdFromTitle
+evidencePolicy:
+  designatedSheetTitle: 증빙
+  requiredImageCount: 1
+  allowImagesOnOtherSheets: false
+  procedure: cts-stms-import-history
+status: specified

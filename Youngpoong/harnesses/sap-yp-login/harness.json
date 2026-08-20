@@ -1,0 +1,441 @@
+{
+  "schemaVersion": 1,
+  "kind": "openclaw.harness.v1",
+  "name": "sap-yp-login",
+  "title": "SAP YP Development Login SoT Harness",
+  "description": "State-based SAP 영풍 개발 login and verification harness using SAP-GUI-MCP SoT checks with redacted secret-file login.",
+  "entrypoint": "./bin/harness.js",
+  "commands": {
+    "doctor": {
+      "description": "Check MCP reachability and required SAP-GUI-MCP tools; returns JSON output with missing tools.",
+      "baseArgv": [
+        "doctor"
+      ],
+      "safetyClasses": [
+        "readOnly"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "ok",
+          "command"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "command": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      },
+      "argMap": [
+        {
+          "arg": "url",
+          "type": "option",
+          "flag": "--url",
+          "valueType": "string",
+          "optional": true
+        }
+      ]
+    },
+    "status": {
+      "description": "Read current SAP GUI session and screen SoT; optional expected system/client/title only affect the reported finalSoT comparison.",
+      "baseArgv": [
+        "status"
+      ],
+      "safetyClasses": [
+        "readOnly"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "expected-system": {
+            "type": "string"
+          },
+          "expected-client": {
+            "type": "string"
+          },
+          "expected-title": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "ok",
+          "command",
+          "state"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "command": {
+            "type": "string"
+          },
+          "state": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": true
+      },
+      "argMap": [
+        {
+          "arg": "url",
+          "type": "option",
+          "flag": "--url",
+          "valueType": "string",
+          "optional": true
+        },
+        {
+          "arg": "expected-system",
+          "type": "option",
+          "flag": "--expected-system",
+          "valueType": "string",
+          "optional": true
+        },
+        {
+          "arg": "expected-client",
+          "type": "option",
+          "flag": "--expected-client",
+          "valueType": "string",
+          "optional": true
+        },
+        {
+          "arg": "expected-title",
+          "type": "option",
+          "flag": "--expected-title",
+          "valueType": "string",
+          "optional": true
+        }
+      ]
+    },
+    "verify-login": {
+      "description": "Verify SAP Easy Access SoT using explicit expected system/client/title when provided; defaults remain YPD/700/SAP Easy Access.",
+      "baseArgv": [
+        "verify-login"
+      ],
+      "safetyClasses": [
+        "readOnly"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "expected-system": {
+            "type": "string"
+          },
+          "expected-client": {
+            "type": "string"
+          },
+          "expected-title": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "ok",
+          "command",
+          "state",
+          "expected"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "command": {
+            "type": "string"
+          },
+          "state": {
+            "type": "object"
+          },
+          "expected": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": true
+      },
+      "argMap": [
+        {
+          "arg": "url",
+          "type": "option",
+          "flag": "--url",
+          "valueType": "string",
+          "optional": true
+        },
+        {
+          "arg": "expected-system",
+          "type": "option",
+          "flag": "--expected-system",
+          "valueType": "string",
+          "optional": true
+        },
+        {
+          "arg": "expected-client",
+          "type": "option",
+          "flag": "--expected-client",
+          "valueType": "string",
+          "optional": true
+        },
+        {
+          "arg": "expected-title",
+          "type": "option",
+          "flag": "--expected-title",
+          "valueType": "string",
+          "optional": true
+        }
+      ]
+    },
+    "recover-warning-popup": {
+      "description": "Fail-closed recovery for one exact code-owned allowlisted SAP warning/information popup. Defaults to YPP/100/SAP Easy Access, captures sanitized before/after state, permits one dismissal only, and blocks unknown/security/mutation dialogs. The production allowlist is currently empty.",
+      "baseArgv": ["recover-warning-popup"],
+      "safetyClasses": ["externalSideEffect", "humanAccountAction"],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {"type":"string"},
+          "expected-system": {"type":"string"},
+          "expected-client": {"type":"string"},
+          "expected-title": {"type":"string"}
+        },
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type":"object",
+        "required":["ok","command","dismissed","attempts","code","before"],
+        "properties": {
+          "ok":{"type":"boolean"}, "command":{"type":"string"},
+          "dismissed":{"type":"boolean"}, "attempts":{"type":"integer"},
+          "code":{"type":"string"}, "before":{"type":"object"},
+          "after":{"type":["object","null"]}, "expected":{"type":"object"}
+        },
+        "additionalProperties": true
+      },
+      "argMap": [
+        {"arg":"url","type":"option","flag":"--url","valueType":"string","optional":true},
+        {"arg":"expected-system","type":"option","flag":"--expected-system","valueType":"string","optional":true},
+        {"arg":"expected-client","type":"option","flag":"--expected-client","valueType":"string","optional":true},
+        {"arg":"expected-title","type":"option","flag":"--expected-title","valueType":"string","optional":true}
+      ]
+    },
+    "screenshot": {
+      "description": "Capture current SAP GUI screenshot through sap_screenshot into /workspace and return JSON output path.",
+      "baseArgv": [
+        "screenshot"
+      ],
+      "safetyClasses": [
+        "writeSafe"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "output": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "ok",
+          "command"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "command": {
+            "type": "string"
+          },
+          "output": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      },
+      "argMap": [
+        {
+          "arg": "url",
+          "type": "option",
+          "flag": "--url",
+          "valueType": "string",
+          "optional": true
+        },
+        {
+          "arg": "mode",
+          "type": "option",
+          "flag": "--mode",
+          "valueType": "string",
+          "optional": true
+        },
+        {
+          "arg": "output",
+          "type": "option",
+          "flag": "--output",
+          "valueType": "path",
+          "pathRole": "output",
+          "optional": true
+        }
+      ]
+    },
+    "login": {
+      "description": "Perform authorized SAP login using only an injected secret JSON file; explicit expected system/client/title control the final SoT check, with YPD/700 defaults preserved.",
+      "baseArgv": [
+        "login"
+      ],
+      "safetyClasses": [
+        "secretUse",
+        "humanAccountAction",
+        "externalSideEffect"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "secret-file"
+        ],
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "system": {
+            "type": "string"
+          },
+          "client": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "secret-file": {
+            "type": "string"
+          },
+          "expected-system": {
+            "type": "string"
+          },
+          "expected-client": {
+            "type": "string"
+          },
+          "expected-title": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "ok",
+          "command",
+          "state"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "command": {
+            "type": "string"
+          },
+          "state": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": true
+      },
+      "argMap": [
+        {
+          "arg": "url",
+          "type": "option",
+          "flag": "--url",
+          "valueType": "string",
+          "optional": true
+        },
+        {
+          "arg": "system",
+          "type": "option",
+          "flag": "--system",
+          "valueType": "string",
+          "optional": true
+        },
+        {
+          "arg": "client",
+          "type": "option",
+          "flag": "--client",
+          "valueType": "string",
+          "optional": true
+        },
+        {
+          "arg": "language",
+          "type": "option",
+          "flag": "--language",
+          "valueType": "string",
+          "optional": true
+        },
+        {
+          "arg": "expected-system",
+          "type": "option",
+          "flag": "--expected-system",
+          "valueType": "string",
+          "optional": true
+        },
+        {
+          "arg": "expected-client",
+          "type": "option",
+          "flag": "--expected-client",
+          "valueType": "string",
+          "optional": true
+        },
+        {
+          "arg": "expected-title",
+          "type": "option",
+          "flag": "--expected-title",
+          "valueType": "string",
+          "optional": true
+        },
+        {
+          "arg": "secret-file",
+          "type": "option",
+          "flag": "--secret-file",
+          "valueType": "path",
+          "pathRole": "input",
+          "redact": true
+        }
+      ]
+    }
+  },
+  "execution": {
+    "cwd": "${workspace}",
+    "timeoutMs": 120000,
+    "requiresJson": true,
+    "allowedOutputRoots": [
+      "${workspace}/sap_mcp_shots"
+    ]
+  }
+}
