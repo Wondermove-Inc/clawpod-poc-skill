@@ -5,6 +5,10 @@
 .claude-state/
 .claude/hook.log
 
+# Claude Code 세션 작업 기록 (세션마다 갱신 → 추적 제외)
+.claude/memory/CURRENT_CONTEXT.md
+.claude/memory/WORK_HISTORY.md
+
 # Python
 __pycache__/
 *.py[cod]
