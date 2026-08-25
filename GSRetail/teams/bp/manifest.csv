@@ -1,0 +1,10 @@
+﻿skill,source_path,included_path,audience,purpose
+notion-page-doc-work,/workspace/skills/notion-page-doc-work,skills/notion-page-doc-work/,"BP 공통, Eva/Blake 실무","Notion 문서/페이지 작업, 안전 조회, 마스킹, 승인 기반 쓰기"
+tasks,/workspace/skills/tasks,skills/tasks/,"BP 공통, 실무자 업무관리",Tasks 프로젝트/마일스톤/댓글/첨부/통계 관리
+knowledge-ingestion,/workspace/skills/knowledge-ingestion,skills/knowledge-ingestion/,"BP 공통, 지식관리","승인된 SoT 지식 수집, 민감 원문 제외"
+desktop,/workspace/skills/desktop,skills/desktop/,실무자 화면검증/자동화,브라우저/GUI 조작과 렌더링 검증
+cli-anything,/workspace/skills/cli-anything,skills/cli-anything/,반복도구 자동화,GUI/저장소용 CLI harness 생성·검증
+coding-agent,/usr/lib/node_modules/openclaw/skills/coding-agent,skills/coding-agent/,개발/프로토타입 제작,큰 개발/리팩터링/검토 작업 위임
+github,/usr/lib/node_modules/openclaw/skills/github,skills/github/,개발/협업,GitHub 이슈/PR/CI/API 작업
+session-logs,/usr/lib/node_modules/openclaw/skills/session-logs,skills/session-logs/,운영/감사,세션 로그 검색·분석
+skill-creator,/usr/lib/node_modules/openclaw/skills/skill-creator,skills/skill-creator/,역량관리,스킬 생성·개선·감사

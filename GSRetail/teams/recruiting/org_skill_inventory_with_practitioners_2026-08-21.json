@@ -1,0 +1,253 @@
+{
+  "generated_at": "2026-08-21T18:14:00+09:00",
+  "organization": "Recruiting Team / 채용팀",
+  "scope": "Hunter organization available skills, including practitioner role usage for June and Carter",
+  "exclusions": [
+    "plaintext secrets",
+    "candidate/person-level HR raw data",
+    "pay raw data",
+    "private config",
+    "Notion write payloads",
+    "entire non-exposed installed skill catalog"
+  ],
+  "roles": {
+    "Hunter / Recruiting Team Lead": {
+      "primary": [
+        "tasks",
+        "notion-page-doc-work",
+        "knowledge-ingestion",
+        "skill-creator",
+        "taskflow",
+        "coding-agent",
+        "session-logs"
+      ],
+      "situational": [
+        "desktop",
+        "github",
+        "gh-issues",
+        "mcporter",
+        "healthcheck",
+        "cli-anything",
+        "tmux",
+        "node-connect",
+        "video-frames",
+        "weather",
+        "taskflow-inbox-triage"
+      ],
+      "use": "팀 과제 분배·조율, 산출물 검토·통합, CHO 보고, Notion/Tasks 기반 추적, 반복 절차 개선"
+    },
+    "June / Early-Career Recruiting Specialist": {
+      "primary": [
+        "tasks",
+        "notion-page-doc-work",
+        "knowledge-ingestion"
+      ],
+      "situational": [
+        "desktop",
+        "session-logs",
+        "taskflow",
+        "video-frames",
+        "weather"
+      ],
+      "use": "신입/캠퍼스/인턴 채용 실무 자료 정리, 승인된 Notion/Tasks 업데이트, 근거 기반 실무 산출물 작성"
+    },
+    "Carter / Experienced Recruiting Specialist": {
+      "primary": [
+        "tasks",
+        "notion-page-doc-work",
+        "knowledge-ingestion"
+      ],
+      "situational": [
+        "desktop",
+        "session-logs",
+        "taskflow",
+        "github",
+        "video-frames",
+        "weather"
+      ],
+      "use": "경력/전문직 채용 실무 자료 정리, 후보군/직무시장 자료 기반 산출물, 승인된 Notion/Tasks 업데이트"
+    }
+  },
+  "skills": [
+    {
+      "name": "cli-anything",
+      "category": "CLI Harness / GUI harness",
+      "source": "workspace",
+      "location": "/workspace/skills/cli-anything/SKILL.md",
+      "included_copy": true,
+      "description": "Use when the user wants to build, refine, test, or validate a CLI-Anything harness for a GUI application or source repository. Adapts the CLI-Anything methodology without changing the generated Python harness format.",
+      "roles": "Hunter / Recruiting Team Lead (situational)",
+      "sensitivity_note": "민감정보/후보자·급여 원자료/토큰은 포함하지 않음. 실행 시 역할 범위와 승인 경계를 우선 적용."
+    },
+    {
+      "name": "desktop",
+      "category": "GUI / Browser automation",
+      "source": "workspace",
+      "location": "/workspace/skills/desktop/SKILL.md",
+      "included_copy": true,
+      "description": "Use for GUI/computer-use automation: observe screens/UI, control desktop apps or browser UI, click/type/key/scroll/read elements, handle dialogs, and verify/recover workflows.",
+      "roles": "Hunter / Recruiting Team Lead (situational); June / Early-Career Recruiting Specialist (situational); Carter / Experienced Recruiting Specialist (situational)",
+      "sensitivity_note": "민감정보/후보자·급여 원자료/토큰은 포함하지 않음. 실행 시 역할 범위와 승인 경계를 우선 적용."
+    },
+    {
+      "name": "knowledge-ingestion",
+      "category": "Knowledge / Source-of-truth ingestion",
+      "source": "workspace",
+      "location": "/workspace/skills/knowledge-ingestion/SKILL.md",
+      "included_copy": true,
+      "description": "Ingest role-scoped SoT knowledge with approval; excludes secrets/raw private data.",
+      "roles": "Hunter / Recruiting Team Lead (primary); June / Early-Career Recruiting Specialist (primary); Carter / Experienced Recruiting Specialist (primary)",
+      "sensitivity_note": "민감정보/후보자·급여 원자료/토큰은 포함하지 않음. 실행 시 역할 범위와 승인 경계를 우선 적용."
+    },
+    {
+      "name": "notion-page-doc-work",
+      "category": "Notion / Documents / Safe indexing",
+      "source": "workspace",
+      "location": "/workspace/skills/notion-page-doc-work/SKILL.md",
+      "included_copy": true,
+      "description": "Org-scoped Notion read/write, safe indexing, cron, masking, reports.",
+      "roles": "Hunter / Recruiting Team Lead (primary); June / Early-Career Recruiting Specialist (primary); Carter / Experienced Recruiting Specialist (primary)",
+      "sensitivity_note": "민감정보/후보자·급여 원자료/토큰은 포함하지 않음. 실행 시 역할 범위와 승인 경계를 우선 적용."
+    },
+    {
+      "name": "tasks",
+      "category": "Project task management",
+      "source": "workspace",
+      "location": "/workspace/skills/tasks/SKILL.md",
+      "included_copy": true,
+      "description": "Tasks 프로젝트 관리 스킬. Task/마일스톤 CRUD, 댓글, GitHub 링크, 첨부파일, 통계 등 21개 API를 래퍼 스크립트로 제공합니다. 에이전트가 프로젝트 업무를 완전히 관리할 수 있습니다.",
+      "roles": "Hunter / Recruiting Team Lead (primary); June / Early-Career Recruiting Specialist (primary); Carter / Experienced Recruiting Specialist (primary)",
+      "sensitivity_note": "민감정보/후보자·급여 원자료/토큰은 포함하지 않음. 실행 시 역할 범위와 승인 경계를 우선 적용."
+    },
+    {
+      "name": "coding-agent",
+      "category": "Coding delegation",
+      "source": "openclaw",
+      "location": "/usr/lib/node_modules/openclaw/skills/coding-agent/SKILL.md",
+      "included_copy": true,
+      "description": "'Delegate coding tasks to Codex, Claude Code, or Pi agents via background process. Use when: (1) building/creating new features or apps, (2) reviewing PRs (spawn in temp dir), (3) refactoring large codebases, (4) iterative coding that needs file exploration. NOT for: simple one-liner fixes (just edit), reading code (use read tool), thread-bound ACP harness requests in chat (for example spawn/run Codex or Claude Code in a Discord thread; use sessions_spawn with runtime:\"acp\"), or any work in ~/clawd workspace (never spawn agents here). Claude Code: use --print --permission-mode bypassPermissions (no PTY). Codex/Pi/OpenCode: pty:true required.'",
+      "roles": "Hunter / Recruiting Team Lead (primary)",
+      "sensitivity_note": "민감정보/후보자·급여 원자료/토큰은 포함하지 않음. 실행 시 역할 범위와 승인 경계를 우선 적용."
+    },
+    {
+      "name": "gh-issues",
+      "category": "GitHub issue automation",
+      "source": "openclaw",
+      "location": "/usr/lib/node_modules/openclaw/skills/gh-issues/SKILL.md",
+      "included_copy": true,
+      "description": "Fetch GitHub issues, spawn sub-agents to implement fixes and open PRs, then monitor and address PR review comments. Usage: /gh-issues [owner/repo] [--label bug] [--limit 5] [--milestone v1.0] [--assignee @me] [--fork user/repo] [--watch] [--interval 5] [--reviews-only] [--cron] [--dry-run] [--model glm-5] [--notify-channel -1002381931352]",
+      "roles": "Hunter / Recruiting Team Lead (situational)",
+      "sensitivity_note": "민감정보/후보자·급여 원자료/토큰은 포함하지 않음. 실행 시 역할 범위와 승인 경계를 우선 적용."
+    },
+    {
+      "name": "github",
+      "category": "GitHub operations",
+      "source": "openclaw",
+      "location": "/usr/lib/node_modules/openclaw/skills/github/SKILL.md",
+      "included_copy": true,
+      "description": "GitHub operations via `gh` CLI: issues, PRs, CI runs, code review, API queries. Use when: (1) checking PR status or CI, (2) creating/commenting on issues, (3) listing/filtering PRs or issues, (4) viewing run logs. NOT for: complex web UI interactions requiring manual browser flows (use browser tooling when available), bulk operations across many repos (script with gh api), or when gh auth is not configured.",
+      "roles": "Hunter / Recruiting Team Lead (situational); Carter / Experienced Recruiting Specialist (situational)",
+      "sensitivity_note": "민감정보/후보자·급여 원자료/토큰은 포함하지 않음. 실행 시 역할 범위와 승인 경계를 우선 적용."
+    },
+    {
+      "name": "healthcheck",
+      "category": "Host security / hardening",
+      "source": "openclaw",
+      "location": "/usr/lib/node_modules/openclaw/skills/healthcheck/SKILL.md",
+      "included_copy": true,
+      "description": "Host security hardening and risk-tolerance configuration for OpenClaw deployments. Use when a user asks for security audits, firewall/SSH/update hardening, risk posture, exposure review, OpenClaw cron scheduling for periodic checks, or version status checks on a machine running OpenClaw (laptop, workstation, Pi, VPS).",
+      "roles": "Hunter / Recruiting Team Lead (situational)",
+      "sensitivity_note": "민감정보/후보자·급여 원자료/토큰은 포함하지 않음. 실행 시 역할 범위와 승인 경계를 우선 적용."
+    },
+    {
+      "name": "mcporter",
+      "category": "MCP tooling",
+      "source": "openclaw",
+      "location": "/usr/lib/node_modules/openclaw/skills/mcporter/SKILL.md",
+      "included_copy": true,
+      "description": "Use the mcporter CLI to list, configure, auth, and call MCP servers/tools directly (HTTP or stdio), including ad-hoc servers, config edits, and CLI/type generation.",
+      "roles": "Hunter / Recruiting Team Lead (situational)",
+      "sensitivity_note": "민감정보/후보자·급여 원자료/토큰은 포함하지 않음. 실행 시 역할 범위와 승인 경계를 우선 적용."
+    },
+    {
+      "name": "node-connect",
+      "category": "Device/node pairing",
+      "source": "openclaw",
+      "location": "/usr/lib/node_modules/openclaw/skills/node-connect/SKILL.md",
+      "included_copy": true,
+      "description": "Diagnose OpenClaw node connection and pairing failures for Android, iOS, and macOS companion apps. Use when QR/setup code/manual connect fails, local Wi-Fi works but VPS/tailnet does not, or errors mention pairing required, unauthorized, bootstrap token invalid or expired, gateway.bind, gateway.remote.url, Tailscale, or plugins.entries.device-pair.config.publicUrl.",
+      "roles": "Hunter / Recruiting Team Lead (situational)",
+      "sensitivity_note": "민감정보/후보자·급여 원자료/토큰은 포함하지 않음. 실행 시 역할 범위와 승인 경계를 우선 적용."
+    },
+    {
+      "name": "session-logs",
+      "category": "Session audit",
+      "source": "openclaw",
+      "location": "/usr/lib/node_modules/openclaw/skills/session-logs/SKILL.md",
+      "included_copy": true,
+      "description": "Search and analyze your own session logs (older/parent conversations) using jq.",
+      "roles": "Hunter / Recruiting Team Lead (primary); June / Early-Career Recruiting Specialist (situational); Carter / Experienced Recruiting Specialist (situational)",
+      "sensitivity_note": "민감정보/후보자·급여 원자료/토큰은 포함하지 않음. 실행 시 역할 범위와 승인 경계를 우선 적용."
+    },
+    {
+      "name": "skill-creator",
+      "category": "Skill lifecycle",
+      "source": "openclaw",
+      "location": "/usr/lib/node_modules/openclaw/skills/skill-creator/SKILL.md",
+      "included_copy": true,
+      "description": "Create, edit, improve, or audit AgentSkills. Use when creating a new skill from scratch or when asked to improve, review, audit, tidy up, or clean up an existing skill or SKILL.md file. Also use when editing or restructuring a skill directory (moving files to references/ or scripts/, removing stale content, validating against the AgentSkills spec). Triggers on phrases like \"create a skill\", \"author a skill\", \"tidy up a skill\", \"improve this skill\", \"review the skill\", \"clean up the skill\", \"audit the skill\".",
+      "roles": "Hunter / Recruiting Team Lead (primary)",
+      "sensitivity_note": "민감정보/후보자·급여 원자료/토큰은 포함하지 않음. 실행 시 역할 범위와 승인 경계를 우선 적용."
+    },
+    {
+      "name": "taskflow",
+      "category": "Durable workflow",
+      "source": "openclaw",
+      "location": "/usr/lib/node_modules/openclaw/skills/taskflow/SKILL.md",
+      "included_copy": true,
+      "description": "Use when work should span one or more detached tasks but still behave like one job with a single owner context. TaskFlow is the durable flow substrate under authoring layers like Lobster, ACPX, plugins, or plain code. Keep conditional logic in the caller; use TaskFlow for flow identity, child-task linkage, waiting state, revision-checked mutations, and user-facing emergence.",
+      "roles": "Hunter / Recruiting Team Lead (primary); June / Early-Career Recruiting Specialist (situational); Carter / Experienced Recruiting Specialist (situational)",
+      "sensitivity_note": "민감정보/후보자·급여 원자료/토큰은 포함하지 않음. 실행 시 역할 범위와 승인 경계를 우선 적용."
+    },
+    {
+      "name": "taskflow-inbox-triage",
+      "category": "Workflow triage pattern",
+      "source": "openclaw",
+      "location": "/usr/lib/node_modules/openclaw/skills/taskflow-inbox-triage/SKILL.md",
+      "included_copy": true,
+      "description": "Example TaskFlow authoring pattern for inbox triage. Use when messages need different treatment based on intent, with some routes notifying immediately, some waiting on outside answers, and others rolling into a later summary.",
+      "roles": "Hunter / Recruiting Team Lead (situational)",
+      "sensitivity_note": "민감정보/후보자·급여 원자료/토큰은 포함하지 않음. 실행 시 역할 범위와 승인 경계를 우선 적용."
+    },
+    {
+      "name": "tmux",
+      "category": "Terminal/tmux control",
+      "source": "openclaw",
+      "location": "/usr/lib/node_modules/openclaw/skills/tmux/SKILL.md",
+      "included_copy": true,
+      "description": "Remote-control tmux sessions for interactive CLIs by sending keystrokes and scraping pane output.",
+      "roles": "Hunter / Recruiting Team Lead (situational)",
+      "sensitivity_note": "민감정보/후보자·급여 원자료/토큰은 포함하지 않음. 실행 시 역할 범위와 승인 경계를 우선 적용."
+    },
+    {
+      "name": "video-frames",
+      "category": "Media frame extraction",
+      "source": "openclaw",
+      "location": "/usr/lib/node_modules/openclaw/skills/video-frames/SKILL.md",
+      "included_copy": true,
+      "description": "Extract frames or short clips from videos using ffmpeg.",
+      "roles": "Hunter / Recruiting Team Lead (situational); June / Early-Career Recruiting Specialist (situational); Carter / Experienced Recruiting Specialist (situational)",
+      "sensitivity_note": "민감정보/후보자·급여 원자료/토큰은 포함하지 않음. 실행 시 역할 범위와 승인 경계를 우선 적용."
+    },
+    {
+      "name": "weather",
+      "category": "Weather",
+      "source": "openclaw",
+      "location": "/usr/lib/node_modules/openclaw/skills/weather/SKILL.md",
+      "included_copy": true,
+      "description": "Get current weather and forecasts via wttr.in or Open-Meteo. Use when: user asks about weather, temperature, or forecasts for any location. NOT for: historical weather data, severe weather alerts, or detailed meteorological analysis. No API key needed.",
+      "roles": "Hunter / Recruiting Team Lead (situational); June / Early-Career Recruiting Specialist (situational); Carter / Experienced Recruiting Specialist (situational)",
+      "sensitivity_note": "민감정보/후보자·급여 원자료/토큰은 포함하지 않음. 실행 시 역할 범위와 승인 경계를 우선 적용."
+    }
+  ]
+}

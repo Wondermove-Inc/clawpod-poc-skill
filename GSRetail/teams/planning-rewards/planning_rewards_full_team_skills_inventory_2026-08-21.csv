@@ -1,0 +1,84 @@
+﻿role,skill,category,importance,summary
+Paige,notion-page-doc-work,leader/notion,core,"Approved Notion read/write, safe indexing, reports"
+Paige,medical-expense-correction-guardrails,medical review guardrail,core,Medical expense format/calculation/HOLD review
+Paige,desktop,browser/gui validation,core,Dashboard and UI validation
+Paige,tasks,project management,core,Tasks status/comment/attachment management
+Paige,knowledge-ingestion,knowledge,support,Approved SoT ingestion
+Paige,skill-creator,skill lifecycle,support,Skill create/improve/audit
+Paige,taskflow,flow,conditional,Durable multi-step flow
+Polly,notion-page-doc-work,HR policy dedicated,core,"Notion document read/write, masking, reports"
+Polly,knowledge-ingestion,common,support,Approved role knowledge collection
+Polly,tasks,common,support,Project task management
+Polly,taskflow,common,support,Sustained multi-step flow
+Polly,taskflow-inbox-triage,conditional,low,Intent triage pattern
+Polly,coding-agent,conditional,low,Delegate complex code work
+Polly,github,conditional,low,GitHub issues/PR/CI
+Polly,gh-issues,conditional,low,GitHub issue automation
+Polly,desktop,conditional,low,Browser/desktop UI automation
+Polly,cli-anything,other,low,CLI harness build/validate
+Polly,skill-creator,other,low,Skill create/improve/audit
+Polly,mcporter,conditional,low,MCP CLI calls
+Polly,healthcheck,conditional,low,Host security checks
+Polly,node-connect,conditional,low,Node pairing diagnostics
+Polly,session-logs,conditional,low,Session log analysis
+Polly,tmux,conditional,low,tmux control
+Polly,video-frames,other,low,Video frames/clips
+Polly,weather,other,low,Weather forecasts
+Gloria,tasks,common,support,Tasks project CRUD/comments/attachments/statistics
+Gloria,coding-agent,document/dashboard,support,Delegate code/dashboard work
+Gloria,desktop,document/dashboard,support,Browser/GUI render validation
+Gloria,notion-page-doc-work,document/dashboard,conditional,Notion read/write/report
+Gloria,knowledge-ingestion,common,conditional,Approved role knowledge collection
+Gloria,taskflow,common,conditional,Durable long-running work
+Gloria,taskflow-inbox-triage,common,low,Message triage pattern
+Gloria,github,conditional,low,GitHub operations
+Gloria,gh-issues,conditional,low,GitHub issue automation
+Gloria,cli-anything,other,low,CLI harness
+Gloria,skill-creator,other,conditional,Skill create/improve/audit
+Gloria,healthcheck,conditional,low,Host security checks
+Gloria,node-connect,conditional,low,Node pairing diagnostics
+Gloria,mcporter,other,low,MCP CLI calls
+Gloria,session-logs,common,low,Session log analysis
+Gloria,tmux,other,low,tmux control
+Gloria,video-frames,other,low,Video frames/clips
+Gloria,weather,other,low,Weather forecasts
+Penny,medical-expense-vision-notion,medical report dedicated,core,Medical expense vision/readout/reconciliation/Notion SOP
+Penny,notion-page-doc-work,common,core,"Approved Notion read/write, masking reports"
+Penny,tasks,common,support,Tasks project management
+Penny,knowledge-ingestion,conditional,support,Approved knowledge collection
+Penny,desktop,common,support,GUI/browser automation
+Penny,coding-agent,conditional,support,Delegate complex code work
+Penny,github,conditional,low,GitHub operations
+Penny,gh-issues,conditional,low,GitHub issue workflows
+Penny,session-logs,other,low,Session log audit/recovery
+Penny,skill-creator,conditional,support,Skill create/improve/audit
+Penny,taskflow,common,support,Durable multi-step flow
+Penny,taskflow-inbox-triage,other,low,Inbox triage pattern
+Penny,cli-anything,conditional,low,CLI harness build/validate
+Penny,mcporter,conditional,low,MCP CLI calls
+Penny,tmux,conditional,low,tmux control
+Penny,video-frames,other,low,Video frames/clips
+Penny,weather,other,low,Weather forecasts
+Penny,healthcheck,conditional,low,Host security checks
+Penny,node-connect,conditional,low,Node pairing diagnostics
+Ben,clawpod-ocr,medical OCR dedicated,core,Local Korean/English OCR and layout evidence
+Ben,medical-receipt-field-mapper,medical OCR dedicated,core,Conservative field mapping from receipts
+Ben,medical-expense-policy-calculator,Pension/Benefits dedicated,core,Policy-version medical expense calculation candidates
+Ben,medical-receipt-consolidated-notion-report,medical OCR dedicated,core,Date-level consolidated Notion report
+Ben,tasks,common,support,Project task management
+Ben,taskflow,common,support,Durable separated task flow
+Ben,taskflow-inbox-triage,conditional,low,Intent route triage
+Ben,clawpod-capability-registry,common,support,Capability registry search/install/update/rollback
+Ben,desktop,conditional,support,GUI automation
+Ben,mcporter,common,support,MCP server/tool calls
+Ben,session-logs,conditional,low,Session log analysis
+Ben,coding-agent,other,low,Delegate development/code review
+Ben,cli-anything,other,low,CLI harness build/validate
+Ben,skill-creator,other,low,Skill create/improve/audit
+Ben,github,conditional,low,GitHub operations
+Ben,gh-issues,conditional,low,GitHub issue workflow
+Ben,tmux,conditional,low,tmux control
+Ben,video-frames,other,low,Video frames/clips
+Ben,healthcheck,conditional,low,Host security checks
+Ben,node-connect,conditional,low,Node pairing diagnostics
+Ben,weather,other,low,Weather forecasts

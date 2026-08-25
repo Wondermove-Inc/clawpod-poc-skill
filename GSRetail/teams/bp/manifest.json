@@ -1,0 +1,65 @@
+[
+  {
+    "skill": "notion-page-doc-work",
+    "source_path": "/workspace/skills/notion-page-doc-work",
+    "included_path": "skills/notion-page-doc-work/",
+    "audience": "BP 공통, Eva/Blake 실무",
+    "purpose": "Notion 문서/페이지 작업, 안전 조회, 마스킹, 승인 기반 쓰기"
+  },
+  {
+    "skill": "tasks",
+    "source_path": "/workspace/skills/tasks",
+    "included_path": "skills/tasks/",
+    "audience": "BP 공통, 실무자 업무관리",
+    "purpose": "Tasks 프로젝트/마일스톤/댓글/첨부/통계 관리"
+  },
+  {
+    "skill": "knowledge-ingestion",
+    "source_path": "/workspace/skills/knowledge-ingestion",
+    "included_path": "skills/knowledge-ingestion/",
+    "audience": "BP 공통, 지식관리",
+    "purpose": "승인된 SoT 지식 수집, 민감 원문 제외"
+  },
+  {
+    "skill": "desktop",
+    "source_path": "/workspace/skills/desktop",
+    "included_path": "skills/desktop/",
+    "audience": "실무자 화면검증/자동화",
+    "purpose": "브라우저/GUI 조작과 렌더링 검증"
+  },
+  {
+    "skill": "cli-anything",
+    "source_path": "/workspace/skills/cli-anything",
+    "included_path": "skills/cli-anything/",
+    "audience": "반복도구 자동화",
+    "purpose": "GUI/저장소용 CLI harness 생성·검증"
+  },
+  {
+    "skill": "coding-agent",
+    "source_path": "/usr/lib/node_modules/openclaw/skills/coding-agent",
+    "included_path": "skills/coding-agent/",
+    "audience": "개발/프로토타입 제작",
+    "purpose": "큰 개발/리팩터링/검토 작업 위임"
+  },
+  {
+    "skill": "github",
+    "source_path": "/usr/lib/node_modules/openclaw/skills/github",
+    "included_path": "skills/github/",
+    "audience": "개발/협업",
+    "purpose": "GitHub 이슈/PR/CI/API 작업"
+  },
+  {
+    "skill": "session-logs",
+    "source_path": "/usr/lib/node_modules/openclaw/skills/session-logs",
+    "included_path": "skills/session-logs/",
+    "audience": "운영/감사",
+    "purpose": "세션 로그 검색·분석"
+  },
+  {
+    "skill": "skill-creator",
+    "source_path": "/usr/lib/node_modules/openclaw/skills/skill-creator",
+    "included_path": "skills/skill-creator/",
+    "audience": "역량관리",
+    "purpose": "스킬 생성·개선·감사"
+  }
+]

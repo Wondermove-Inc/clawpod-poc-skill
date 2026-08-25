@@ -21,7 +21,11 @@ clawpod-poc-skill/
 │   ├── harnesses/         # Harness 3종
 │   └── _archive/          # 원본 export zip 보관
 │
-└── GSRetail/              # GS리테일 PoC — (자산 반입 예정)
+└── GSRetail/             # GS리테일 PoC — 팀별 스킬 인벤토리
+    ├── README.md         # 중복 정리 결과 + 팀별 매트릭스
+    ├── skills/           # 고유 스킬 18종 (중복 제거 정본)
+    ├── teams/            # 팀별 인벤토리 4종 (BP·Recruiting·People&Culture·기획보상)
+    └── _archive/         # 원본 export zip 4개
 ```
 
 고객사별로 최상위 폴더를 하나씩 두고, 그 아래에 `skills/` + `harnesses/` + `manifest.json`
@@ -83,6 +87,29 @@ export 일자: **2026-08-20** (`Youngpoong/manifest.json` 기준)
 | expected system | `YPD` |
 | expected client | `700` |
 | expected title prefix | `SAP Easy Access` |
+
+---
+
+## GSRetail — GS리테일 PoC 번들
+
+export 일자: **2026-08-21** · 상세는 [GSRetail/README.md](GSRetail/README.md)
+
+4개 팀이 각자 내보낸 패키지를 합치면서 **`SKILL.md` 44벌 → 고유 스킬 18종**으로
+중복을 제거했습니다. 정본은 모두 원본과 SHA-256 해시 일치를 확인했습니다.
+
+| 팀 | 제출 내용 | 스킬 수 |
+|----|----------|--------|
+| BP팀 (Parker/Eva/Blake) | 스킬 + **실행 자산**(scripts·lib·실행파일) + 역할별 권장 | 9 |
+| Recruiting팀 | `SKILL.md` 스냅샷 + 역할 매트릭스 | 18 |
+| People&Culture팀 (Talia/Eden/Harper) | `SKILL.md` 스냅샷 + 인벤토리 v2 | 18 |
+| 기획·보상팀 (Paige 외 4명) | 사용 현황 인벤토리만 (스킬 파일 없음) | — |
+
+**팀별 커스터마이징 2종은 병합하지 않고 `variants/` 로 보존했습니다.**
+`tasks`(BP팀 전용 HR 승인 게이트 주의사항)와 `knowledge-ingestion`(팀별 승인 범위 상이)은
+한쪽을 버리면 해당 팀의 통제가 사라지므로, 대상 팀에 맞는 버전을 반입해야 합니다.
+
+> `desktop` 스킬이 Youngpoong 번들에도 있지만 **계보가 다릅니다.**
+> GSRetail=BP 패키지 기준(2026-06-22), Youngpoong=harness v3.0.5(2026-08-20). 혼용 금지.
 
 ---
 
