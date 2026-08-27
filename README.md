@@ -21,15 +21,20 @@ clawpod-poc-skill/
 │   ├── harnesses/         # Harness 3종
 │   └── _archive/          # 원본 export zip 보관
 │
-└── GSRetail/             # GS리테일 PoC — 팀별 스킬 인벤토리
-    ├── README.md         # 중복 정리 결과 + 팀별 매트릭스
-    ├── skills/           # 고유 스킬 18종 (중복 제거 정본)
-    ├── teams/            # 팀별 인벤토리 4종 (BP·Recruiting·People&Culture·기획보상)
-    └── _archive/         # 원본 export zip 4개
+├── GSRetail/             # GS리테일 PoC — 팀별 스킬 인벤토리
+│   ├── README.md         # 중복 정리 결과 + 팀별 매트릭스
+│   ├── skills/           # 고유 스킬 18종 (중복 제거 정본)
+│   ├── teams/            # 팀별 인벤토리 4종 (BP·Recruiting·People&Culture·기획보상)
+│   └── _archive/         # 원본 export zip 4개
+│
+└── Chat/                 # 채널 활성화 스킬 (고객사 공통)
+    ├── README.md         # 채널별 목록 + 공통 설계 원칙
+    ├── skills/           # 채널 활성화 스킬 6종
+    └── _archive/         # 원본 export zip 6개
 ```
 
 고객사별로 최상위 폴더를 하나씩 두고, 그 아래에 `skills/` + `harnesses/` + `manifest.json`
-구조를 그대로 유지합니다.
+구조를 그대로 유지합니다. `Chat/` 은 특정 고객사에 종속되지 않는 **공통 채널 활성화 스킬**입니다.
 
 ---
 
@@ -110,6 +115,29 @@ export 일자: **2026-08-21** · 상세는 [GSRetail/README.md](GSRetail/README.
 
 > `desktop` 스킬이 Youngpoong 번들에도 있지만 **계보가 다릅니다.**
 > GSRetail=BP 패키지 기준(2026-06-22), Youngpoong=harness v3.0.5(2026-08-20). 혼용 금지.
+
+---
+
+## Chat — 채널 활성화 스킬 (공통)
+
+export 기간: **2026-08-24 ~ 2026-08-26** · 상세는 [Chat/README.md](Chat/README.md)
+
+ClawPoD 에이전트를 메신저 채널에 연결·활성화하는 스킬 6종입니다. 특정 고객사가 아니라
+**모든 PoC에서 공통으로 쓰이는 자산**이라 별도 폴더로 두었습니다.
+
+| 채널 | export | 자체 검증 |
+|------|--------|:---------:|
+| Slack | 08-24 | — |
+| Telegram · WhatsApp | 08-25 | — |
+| Google Chat | 08-26 | — |
+| Discord · LINE | 08-26 | O (eval 통과 확인) |
+
+6개 스킬 모두 **활성화·설정까지만 담당하고 라이브 메시지 발송은 각 채널 API로 위임**합니다
+(description의 `BOUNDARY` 절). 자격증명은 SecretRef 참조로만 다루고, config 쓰기·Gateway
+reload·페어링 승인·그룹 접근 확대는 각각 별도 승인 게이트를 거칩니다.
+
+> Discord·LINE 스킬의 `scripts/eval_skill.py` 는 **파일 목록을 allowlist와 정확히 대조**합니다.
+> 해당 스킬 디렉터리 안에 README나 메모를 추가하면 검증이 깨집니다.
 
 ---
 
