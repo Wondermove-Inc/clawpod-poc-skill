@@ -1,4 +1,4 @@
-# clawpod-poc-skill
+# clawpod-poc-organizations
 
 > ClawPoD PoC를 진행하면서 각 고객사 에이전트에 적용한 **Skill / Harness 번들 모음**
 
@@ -10,7 +10,7 @@
 ## 저장소 구조
 
 ```
-clawpod-poc-skill/
+clawpod-poc-organizations/
 ├── README.md              # 이 문서
 ├── CLAUDE.md              # Claude Code 작업 규칙 (원더무브 플러그인)
 │
